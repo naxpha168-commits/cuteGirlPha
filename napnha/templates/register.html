@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+
+{% block title %}Create Account | NAPNHA Store{% endblock %}
+
+{% block content %}
+<div class="w-full flex items-center justify-center min-h-[60vh] pt-4 pb-12 animate-fade-in">
+
+    <!-- Central Glassmorphic Registration Panel -->
+    <div class="w-full max-w-md backdrop-blur-md bg-white/60 border border-slate-200/80 shadow-xl rounded-3xl p-6 sm:p-10 mx-auto">
+
+        <!-- Header Section -->
+        <div class="text-center mb-8">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shadow-inner mx-auto mb-4 border border-emerald-100">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h1 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">Create Account</h1>
+            <p class="text-sm text-slate-500 mt-1">Join for member-only tech updates</p>
+        </div>
+
+        <!-- Form Handling Block -->
+        <form action="{{ url_for('register') }}" method="POST" class="space-y-5">
+
+            <!-- Full Name Input Field -->
+            <div class="space-y-2">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-600 block" for="regName">
+                    Full Name
+                </label>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-600 transition-colors">
+                        <i class="fa-regular fa-user text-sm"></i>
+                    </div>
+                    <input type="text" id="regName" name="name"
+                           class="w-full pl-10 pr-4 py-3 bg-white/80 backdrop-blur-xs border border-slate-200 focus:border-blue-500 focus:bg-white rounded-xl text-sm text-slate-900 placeholder-slate-400 outline-hidden transition-all shadow-sm"
+                           placeholder="John Doe" required>
+                </div>
+            </div>
+
+            <!-- Email Input Field -->
+            <div class="space-y-2">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-600 block" for="regEmail">
+                    Email Address
+                </label>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-600 transition-colors">
+                        <i class="fa-regular fa-envelope text-sm"></i>
+                    </div>
+                    <input type="email" id="regEmail" name="email"
+                           class="w-full pl-10 pr-4 py-3 bg-white/80 backdrop-blur-xs border border-slate-200 focus:border-blue-500 focus:bg-white rounded-xl text-sm text-slate-900 placeholder-slate-400 outline-hidden transition-all shadow-sm"
+                           placeholder="name@example.com" required>
+                </div>
+            </div>
+
+            <!-- Password Input Field -->
+            <div class="space-y-2">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-600 block" for="regPassword">
+                    Password
+                </label>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-600 transition-colors">
+                        <i class="fa-solid fa-key text-sm"></i>
+                    </div>
+                    <input type="password" id="regPassword" name="password"
+                           class="w-full pl-10 pr-4 py-3 bg-white/80 backdrop-blur-xs border border-slate-200 focus:border-blue-500 focus:bg-white rounded-xl text-sm text-slate-900 placeholder-slate-400 outline-hidden transition-all shadow-sm"
+                           placeholder="Min. 8 characters" required>
+                </div>
+            </div>
+
+            <!-- Legal Terms Agreement Checkbox Configuration -->
+            <div class="flex items-start gap-2.5 py-1">
+                <input type="checkbox" id="termsAgree" name="terms_agree"
+                       class="w-4 h-4 mt-0.5 rounded-md border-slate-300 text-blue-600 focus:ring-blue-500/30 accent-blue-600 cursor-pointer" required>
+                <label for="termsAgree" class="text-sm text-slate-500 font-medium select-none cursor-pointer leading-normal">
+                    I agree to the
+                    <a href="#" class="text-blue-600 hover:text-blue-700 font-semibold underline transition-colors">Terms of Service</a>
+                    and
+                    <a href="#" class="text-blue-600 hover:text-blue-700 font-semibold underline transition-colors">Privacy Policy</a>.
+                </label>
+            </div>
+
+            <!-- Action Form Submission Trigger -->
+            <button type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] transition-all rounded-xl shadow-md shadow-blue-600/20 cursor-pointer">
+                Sign Up
+                <i class="fa-solid fa-circle-arrow-right text-xs"></i>
+            </button>
+
+        </form>
+
+        <!-- Dynamic Redirection Footnote -->
+        <div class="mt-8 pt-5 border-t border-slate-200/60 text-center">
+            <p class="text-sm text-slate-500 font-medium">
+                Already have an account?
+                <a href="{{ url_for('login') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors ml-0.5">
+                    Sign in here
+                </a>
+            </p>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

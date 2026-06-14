@@ -1,0 +1,136 @@
+{% extends "layout.html" %}
+
+{% block title %}Checkout | NAPNHA Store{% endblock %}
+
+{% block content %}
+<section class="container" style="padding-top: 2rem;">
+    <div class="section-title">
+        <h1>Secure Checkout</h1>
+        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Enter your shipping and payment details to place
+            your order</p>
+    </div>
+
+    <div class="cart-layout-container">
+        <!-- Checkout Form -->
+        <div class="cart-items-section" style="flex: 1.8;">
+            <form action="{{ url_for('checkout') }}" method="POST" class="glass"
+                style="padding: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem;">
+                <div>
+                    <h2
+                        style="font-size: 1.4rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; color: var(--text-primary);">
+                        <i class="fa-solid fa-truck" style="margin-right: 0.5rem; color: var(--accent-color);"></i>
+                        Shipping Details
+                    </h2>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 1rem;">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" placeholder="John" required>
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 1rem;">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" placeholder="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Delivery Address</label>
+                        <input type="text" class="form-control" placeholder="123 Main Street" required>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 2; min-width: 200px; margin-bottom: 1rem;">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" placeholder="San Francisco" required>
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 120px; margin-bottom: 1rem;">
+                            <label class="form-label">ZIP Code</label>
+                            <input type="text" class="form-control" placeholder="94103" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1rem;">
+                    <h2
+                        style="font-size: 1.4rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; color: var(--text-primary);">
+                        <i class="fa-solid fa-credit-card"
+                            style="margin-right: 0.5rem; color: var(--accent-color);"></i> Payment Information
+                    </h2>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Cardholder Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Card Number</label>
+                        <div class="input-with-icon">
+                            <i class="fa-regular fa-credit-card input-icon"></i>
+                            <input type="text" class="form-control" placeholder="0000 0000 0000 0000"
+                                pattern="[0-9]{16,19}" required>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1; margin-bottom: 1rem;">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group" style="flex: 1; margin-bottom: 1rem;">
+                            <label class="form-label">CVV</label>
+                            <input type="password" class="form-control" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block"
+                    style="margin-top: 1.5rem; font-size: 1.1rem; padding: 1rem;">
+                    Place Secure Order <i class="fa-solid fa-circle-check"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="cart-summary-section" style="flex: 1;">
+            <div class="glass cart-summary-sticky">
+                <h2>Order Summary</h2>
+
+                <div style="max-height: 250px; overflow-y: auto; padding-right: 0.5rem; margin-bottom: 1.5rem;">
+                    {% for item in cart_items %}
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.9rem;">
+                        <div style="max-width: 70%;">
+                            <p
+                                style="color: var(--text-primary); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                {{ item.product.name }}</p>
+                            <span style="color: var(--text-secondary); font-size: 0.8rem;">Qty: {{ item.quantity }}
+                                &times; ${{ "%.2f"|format(item.product.price) }}</span>
+                        </div>
+                        <span style="font-weight: 600; color: var(--text-primary);">${{ "%.2f"|format(item.product.price
+                            * item.quantity) }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>${{ "%.2f"|format(cart_total) }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span style="color: var(--success); font-weight: 600;">FREE</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total-row" style="margin-top: 0.5rem;">
+                    <span>Total</span>
+                    <span class="final-price">${{ "%.2f"|format(cart_total) }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

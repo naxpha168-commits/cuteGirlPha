@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Footer</title>
+    <!-- FontAwesome for the social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           Footer Stylesheet (Mobile-First Design)
+           ========================================================================== */
+
+        /* Reset & Base Styles for demonstration */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Main Footer Wrapper */
+        .footer {
+            background-color: #111111; /* Sleek, premium dark mode background */
+            color: #ffffff;
+            padding: 40px 20px 25px 20px;
+            width: 100%;
+        }
+
+        /* Container using CSS Grid */
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr; /* Default to 1 stackable column on mobile */
+            gap: 35px; /* Healthy spacing between stacked blocks */
+        }
+
+        /* Individual Footer Blocks */
+        .footer-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Typography */
+        .footer-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .footer-text {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 450px; /* Prevents text lines from getting awkwardly long */
+        }
+
+        /* Links Navigation styling */
+        .footer-box a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-block;
+            width: fit-content; /* Restricts click boundary strictly to text size */
+            padding: 6px 0; /* Creates large, easy-to-tap targets on touchscreens */
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        /* Hover states for desktop/pointer devices */
+        .footer-box a:hover {
+            color: #3498db; /* Tech/Premium blue accent */
+            transform: translateX(3px); /* Subtle interactive nudge */
+        }
+
+        /* Social Media Section */
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .footer-social a {
+            color: #ffffff;
+            background-color: #222222;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            padding: 0; /* Reset link padding for perfect icon centering */
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-social a:hover {
+            background-color: #3498db;
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Bottom Copyright Bar */
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #222222;
+            text-align: center;
+            color: #666666;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* ==========================================================================
+           Responsive Tablet & Desktop Media Query
+           ========================================================================== */
+        @media (min-width: 768px) {
+            .footer {
+                padding: 60px 40px 30px 40px;
+            }
+
+            .footer-container {
+                /* Converts seamlessly to 3 balanced columns on larger viewports */
+                grid-template-columns: 2fr 1fr 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                text-align: left; /* Classy split layout look on desktops */
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .footer-box a:hover {
+                transform: translateX(4px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Your Responsive Footer Element -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Brand Section -->
+            <div class="footer-box">
+                <h3 class="footer-title">NAPNHA Store</h3>
+                <p class="footer-text">
+                    Your premium destination for cutting-edge technology and aesthetic gadgets.
+                    Designed to wow.
+                </p>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-box">
+                <h3 class="footer-title">Quick Links</h3>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('products') }}">Shop</a>
+                <a href="{{ url_for('cart') }}">Cart</a>
+                <a href="{{ url_for('login') }}">Account</a>
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-box">
+                <h3 class="footer-title">Customer Service</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping Policy</a>
+                <a href="#">Returns & Exchanges</a>
+                <a href="#">FAQ</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 NAPNHA Store. All rights reserved.</span>
+        </div>
+    </footer>
+
+</body>
+</html>
