@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NAPNHA Store{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==========================================================================
+           Navbar & Global Base Stylesheet (Mobile-First approach)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8f9fa;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar Layout Base */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #0f172a;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-logo-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #2563eb;
+            border-radius: 50%;
+        }
+
+        /* Right Actions Layout */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: auto;
+            margin-right: 12px;
+        }
+
+        /* Cart Icon styling */
+        .cart-icon {
+            color: #334155;
+            font-size: 1.2rem;
+            position: relative;
+            text-decoration: none;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .cart-icon:hover {
+            background-color: #e2e8f0;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: #2563eb;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(37,99,235,0.3);
+        }
+
+        /* Buttons */
+        .btn {
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f8f9fa;
+            border-color: #94a3b8;
+        }
+
+        /* Mobile Hamburger Button */
+        .nav-toggle {
+            display: block;
+            background: #f1f5f9;
+            border: none;
+            font-size: 1.2rem;
+            color: #334155;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .nav-toggle:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* Links: Mobile Dropdown Configuration */
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 65px;
+            left: 12px;
+            right: 12px;
+            width: calc(100% - 24px);
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            padding: 8px;
+            list-style: none;
+            border: 1px solid #f1f5f9;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .nav-links li {
+            width: 100%;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 12px 16px;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #2563eb;
+            background-color: #eff6ff;
+        }
+
+        /* App Main Context Shell - FIXED WIDTH FLUIDITY */
+        .main-content {
+            flex-grow: 1;
+            padding: 32px 16px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        /* Footer Structural Blocks */
+        .footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .footer-brand h4 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .footer-links h5, .footer-contact h5 {
+            font-size: 0.9rem;
+            color: #0f172a;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links ul li a {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #2563eb;
+        }
+
+        .footer-contact p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #f1f5f9;
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        @media (min-width: 768px) {
+            .nav-container {
+                padding: 0 24px;
+            }
+
+            .nav-toggle {
+                display: none;
+            }
+
+            .nav-actions {
+                margin-left: 0;
+                margin-right: 0;
+                order: 3;
+            }
+
+            .nav-links {
+                display: flex !important;
+                flex-direction: row;
+                position: static;
+                width: auto;
+                box-shadow: none;
+                padding: 0;
+                border: none;
+                margin-left: 32px;
+                order: 2;
+                flex-grow: 1;
+                gap: 4px;
+            }
+
+            .nav-links li {
+                width: auto;
+            }
+
+            .nav-links li a {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+            }
+
+            .nav-links li a:hover,
+            .nav-links li a.active {
+                background-color: transparent;
+                color: #2563eb;
+            }
+
+            .footer-container {
+                grid-template-columns: 2fr 1fr 1fr;
+                padding: 50px 24px;
+            }
+
+            .main-content {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <span class="nav-logo-dot"></span>
+                NAPNHA Store
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars" id="toggleIcon"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
+                <li><a href="{{ url_for('products') }}" class="{% if request.endpoint == 'products' %}active{% endif %}">Products</a></li>
+                <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+                <li><a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+                <a href="{{ url_for('cart') }}" class="cart-icon" aria-label="Shopping Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge">{{ cart_items|length if cart_items else 0 }}</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>NAPNHA Store</h4>
+                <p>A modern e-commerce user interface built natively on premium architectures using Python Flask and core responsive styling workflows.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Navigation</h5>
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('products') }}">Products</a></li>
+                    <li><a href="{{ url_for('cart') }}">Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h5>Contact</h5>
+                <p><i class="fa-regular fa-envelope"></i> support@napnhastore.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Phnom Penh, Cambodia</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 NAPNHA Store — All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                toggleIcon.classList.remove('fa-bars');
+                toggleIcon.classList.add('fa-xmark');
+            } else {
+                toggleIcon.classList.remove('fa-xmark');
+                toggleIcon.classList.add('fa-bars');
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
