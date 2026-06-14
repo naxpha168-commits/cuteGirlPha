@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+
+{% block title %}Products Catalog | NAPNHA Store{% endblock %}
+
+{% block content %}
+
+<section class="min-h-screen py-4 sm:py-10">
+
+    <div class="w-full mx-auto">
+
+        <!-- HEADER -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-heading font-bold text-slate-900 tracking-tight">All Products</h1>
+            <p class="text-slate-500 mt-2 text-sm sm:text-base">Explore premium collections designed to inspire and perform</p>
+        </div>
+
+        <!-- FIXED RESPONSIVE PRODUCT GRID -->
+        <!-- Added grid-cols-1 and w-full to guarantee items stretch full width on mobile viewports -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="productGrid">
+
+            {% for product in products %}
+
+            <div class="group bg-white border border-slate-200/80 rounded-2xl overflow-hidden hover:shadow-xl transition duration-300 w-full flex flex-col"
+                 data-product-name="{{ product.name|lower }}"
+                 data-product-desc="{{ product.description|lower }}"
+                 data-product-category="{{ product.category|lower }}">
+
+                <div class="overflow-hidden">
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}" class="block">
+                        <img src="{{ product.image }}"
+                             class="h-56 sm:h-52 w-full object-cover group-hover:scale-105 transition duration-300"
+                             alt="{{ product.name }}">
+                    </a>
+                </div>
+
+                <div class="p-5 flex flex-col flex-grow gap-2">
+
+                    <span class="text-xs text-blue-600 font-semibold uppercase tracking-wider">
+                        {{ product.category }}
+                    </span>
+
+                    <h3 class="font-semibold text-slate-900 group-hover:text-blue-600 transition text-base line-clamp-1">
+                        {{ product.name }}
+                    </h3>
+
+                    <p class="text-sm text-slate-500 line-clamp-2 leading-relaxed flex-grow">
+                        {{ product.description }}
+                    </p>
+
+                    <p class="text-blue-600 font-bold text-lg mt-1">
+                        ${{ "%.2f"|format(product.price) }}
+                    </p>
+
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                       class="w-full mt-2 py-2.5 px-4 bg-slate-900 hover:bg-slate-950 text-white font-medium rounded-xl transition text-center text-sm block active:scale-[0.98]">
+                        View Details
+                    </a>
+
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- NO RESULTS -->
+        <div id="noResults"
+             class="hidden mt-10 bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm max-w-md mx-auto">
+
+            <div class="text-5xl mb-4">📦</div>
+
+            <h2 class="text-xl font-semibold text-slate-900">No products found</h2>
+
+            <p class="text-slate-500 mt-2 text-sm">
+                Try changing your search or category filter
+            </p>
+
+            <button id="clearFiltersBtn"
+                    class="mt-5 px-5 py-2.5 rounded-xl bg-blue-600 text-white hover:bg-blue-500 transition font-medium text-sm shadow-md shadow-blue-600/10 active:scale-95">
+                Clear Filters
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
