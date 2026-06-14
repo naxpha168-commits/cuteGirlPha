@@ -138,12 +138,33 @@ def checkout():
     if not cart_items:
         return redirect(url_for('cart'))
 
-    # The request is guaranteed to be POST because of methods=['POST']
+    # 1. Grab user form data from the POST body
+    username = request.form.get('username')
+    phone = request.form.get('phone')
+    email = request.form.get('email')
+    location = request.form.get('location')
+    address = request.form.get('address')
+    notes = request.form.get('notes', '').strip() or "None"
+
+    # Telegram Credentials
     BOT_TOKEN = "8594831001:AAGj02Nz5wgPLPvPN13V6VpfXkQHLESHedc"
     CHAT_ID = "-1004357576848"
 
+    # 2. Construct Markdown formatted payload message
     message = "🛍️ **NEW ORDER RECEIVED!** 🛍️\n"
     message += "=============================\n\n"
+
+    # Customer details section
+    message += "👤 **CUSTOMER DETAILS:**\n"
+    message += f"📝 Name: {username}\n"
+    message += f"📞 Phone: {phone}\n"
+    message += f"📧 Email: {email}\n"
+    message += f"📍 Region: {location}\n"
+    message += f"🏠 Address: {address}\n"
+    message += f"💬 Notes: {notes}\n\n"
+
+    message += "=============================\n"
+    message += "📦 **ORDERED ITEMS:**\n\n"
 
     total_items_count = 0
     for item in cart_items:
@@ -157,11 +178,12 @@ def checkout():
         message += f"   Qty: {qty} × ${prod_price:.2f} = **${subtotal:.2f}**\n\n"
 
     message += "=============================\n"
-    message += f"📦 **Total Items:** {total_items_count}\n"
+    message += f"🔢 **Total Items:** {total_items_count}\n"
     message += f"💰 **Total Amount:** ${cart_total:.2f}\n"
     message += "=============================\n"
     message += "✅ *Checkout processed via Native JSON Cookie Configuration.*"
 
+    # 3. Post to Telegram API
     telegram_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": CHAT_ID,
@@ -176,11 +198,10 @@ def checkout():
     except Exception as e:
         print(f"Failed to reach Telegram servers: {e}")
 
-    # Clear out the client text cookie completely
+    # 4. Wipe out the client's cart text cookie to reset the interface state
     response = redirect(url_for('index'))
     response.set_cookie('cart', '', max_age=0)
     return response
-
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -201,7 +222,6 @@ def register():
 @app.route('/about')
 def about():
     return render_template('about.html')
-
 
 @app.route('/contact')
 def contact():
